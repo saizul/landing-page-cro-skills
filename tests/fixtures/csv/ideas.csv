@@ -1,0 +1,6 @@
+idea,page,change,audience,metric,evidence,impact,confidence,ease,baseline,weekly_visitors
+Outcome CTA label,/pricing,"Change 'Submit' to 'Get my free quote'",all visitors,quote requests,"Heatmap: 40% of clicks on CTA, form starts low",6,7,10,3.1%,4000
+Cut form to 4 fields,/contact,"Remove company, website and job title fields",mobile visitors,form submissions,"Analytics: 62% abandon after field 3",8,8,7,2.4%,4000
+Add testimonials near CTA,/,"Three named testimonials with photos above the form",new visitors,lead conversion,"Session recordings: visitors scroll to footer looking for proof",7,5,6,1.8%,9000
+Sticky WhatsApp button,/services,"Floating WhatsApp click-to-chat on mobile",mobile visitors,chats started,"Support: 30% of leads ask for WhatsApp",6,6,9,,
+Outcome CTA label,/pricing,Duplicate entry,all visitors,,,5,9,9,,

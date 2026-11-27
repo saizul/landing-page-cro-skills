@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forms test page for lead form review</title>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script></head>
+<body>
+  <h1>Request a callback in 10 minutes</h1>
+
+  <!-- 1: wrapping labels, aria-labelledby, phone as number, autocomplete off, GET -->
+  <form id="callback" action="/callback">
+    <label>Your name <input name="fullname" autocomplete="off" required></label>
+    <span id="mob-label">Mobile number</span>
+    <input name="mobile" type="number" aria-labelledby="mob-label" required>
+    <label for="mail">Email</label>
+    <input id="mail" name="email" type="email" autocomplete="email">
+    <label for="mail2">Confirm email</label>
+    <input id="mail2" name="email_confirm" type="email" autocomplete="email">
+    <div class="g-recaptcha" data-sitekey="test-site-key"></div>
+    <button type="submit">Send</button>
+  </form>
+
+  <!-- 2: BD phone with maxlength too short and a long country select -->
+  <form id="whatsapp" action="/wa" method="post">
+    <label for="wa">WhatsApp number</label>
+    <input id="wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="11" pattern="01[3-9][0-9]{8}" required>
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option>Bangladesh</option><option>India</option><option>Nepal</option><option>Bhutan</option>
+      <option>Sri Lanka</option><option>Pakistan</option><option>Malaysia</option><option>Singapore</option>
+      <option>Thailand</option><option>Indonesia</option><option>UAE</option><option>Saudi Arabia</option>
+      <option>Qatar</option><option>Oman</option><option>Kuwait</option><option>UK</option>
+      <option>USA</option><option>Canada</option><option>Australia</option><option>Germany</option>
+      <option>Italy</option><option>Japan</option>
+    </select>
+    <button type="submit" aria-label="Get my callback"><svg aria-hidden="true"></svg></button>
+  </form>
+  <p>We only use your number to call you back. No spam.</p>
+
+  <!-- 3: invalid pattern and no submit button -->
+  <form id="broken" method="post" action="/x">
+    <label for="p">Phone</label>
+    <input id="p" name="phone" type="tel" autocomplete="tel" pattern="(+880">
+    <p>Privacy policy applies.</p>
+  </form>
+
+  <!-- 4: search form with no visible fields is ignored -->
+  <form id="tracking"><input type="hidden" name="utm" value="x"></form>
+</body>
+</html>

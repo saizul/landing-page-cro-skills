@@ -1,0 +1,25 @@
+{
+  "name": "landing-page-cro-skills",
+  "displayName": "Landing Page CRO Skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for conversion rate optimization: landing page audit, headline scoring, CTA and lead form review, social proof, page speed, A/B test backlog with ICE and sample sizes, and heatmap/funnel reading. Offline Python scripts work on saved HTML and CSV exports.",
+  "author": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "homepage": "https://github.com/saizul/landing-page-cro-skills",
+  "repository": "https://github.com/saizul/landing-page-cro-skills",
+  "license": "MIT",
+  "keywords": [
+    "cro",
+    "conversion-rate-optimization",
+    "landing-page",
+    "lead-generation",
+    "lead-form",
+    "copywriting",
+    "ab-testing",
+    "core-web-vitals",
+    "heatmap",
+    "funnel"
+  ]
+}

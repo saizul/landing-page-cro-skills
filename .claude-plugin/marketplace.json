@@ -1,0 +1,36 @@
+{
+  "name": "landing-page-cro-skills",
+  "description": "Agent Skills for reviewing and improving landing pages, service pages and lead forms so more visitors convert.",
+  "owner": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "plugins": [
+    {
+      "name": "landing-page-cro-skills",
+      "source": "./",
+      "description": "Landing page audit, value proposition and headline scoring, CTA review, lead form review (+880 phone formats), social proof and trust, page speed for conversions, A/B test backlog with ICE and sample sizes, heatmap and funnel reading.",
+      "category": "marketing",
+      "tags": [
+        "cro",
+        "conversion-rate-optimization",
+        "landing-page",
+        "lead-generation",
+        "copywriting",
+        "ab-testing",
+        "page-speed",
+        "analytics"
+      ],
+      "skills": [
+        "./skills/landing-page-audit",
+        "./skills/value-proposition-writer",
+        "./skills/cta-optimization",
+        "./skills/lead-form-review",
+        "./skills/social-proof-and-trust",
+        "./skills/page-speed-for-conversions",
+        "./skills/ab-test-ideas",
+        "./skills/heatmap-and-analytics-reading"
+      ]
+    }
+  ]
+}
