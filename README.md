@@ -33,7 +33,7 @@ that uses only the standard library and works offline on a saved HTML page or a 
 | [social-proof-and-trust](skills/social-proof-and-trust/SKILL.md) | Inventories and grades testimonials, ratings, review schema, logos, counts, guarantees, badges, contact details and policies; collection and placement checklist | "Visitors don't trust us. What proof should this page show?" |
 | [page-speed-for-conversions](skills/page-speed-for-conversions/SKILL.md) | Summarises scripts by category and loading mode, anti-flicker snippets, fonts, LCP image, embeds; a fix plan verified with PageSpeed Insights | "Our landing page scores 30 on mobile PageSpeed" |
 | [ab-test-ideas](skills/ab-test-ideas/SKILL.md) | Turns evidence into hypotheses, ranks a CSV of ideas by ICE, flags weak ideas and computes sample size and weeks per test | "What should we A/B test first, and how long will it take?" |
-| [heatmap-and-analytics-reading](skills/heatmap-and-analytics-reading/SKILL.md) | Reads scroll maps, click maps, recordings and form analytics; a funnel script finds the biggest leak and segment gaps | "Here's our GA4 funnel by device. Where do we lose people?" |
+| [heatmap-and-analytics-reading](skills/heatmap-and-analytics-reading/SKILL.md) | Reads scroll maps, click maps, recordings and form analytics; a funnel script finds the biggest leak, segment gaps and the extra conversions each fix is worth | "Here's our GA4 funnel by device. Where do we lose people?" |
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: heatmap-and-analytics-reading
-description: Read heatmaps, scroll maps, click maps, session recordings, form analytics and funnel reports (GA4, Microsoft Clarity, Hotjar, Looker Studio exports) and turn them into landing page fixes and test ideas - a script reads a funnel CSV (step, users, optional segment such as device or source) and reports step conversion, drop-off, the biggest leak, segment gaps versus the total and data problems (non-strict funnels, tiny samples); checklists cover scroll-depth fold lines, rage and dead clicks, attention on CTAs, mobile vs desktop, traffic source mix and common misreadings. Use when the user shares a heatmap or funnel screenshot or export, asks where visitors drop off, what the scroll map means, why mobile converts worse, or how to analyse Clarity/Hotjar/GA4 data for a landing page.
+description: Read heatmaps, scroll maps, click maps, session recordings, form analytics and funnel reports (GA4, Microsoft Clarity, Hotjar, Looker Studio exports) and turn them into landing page fixes and test ideas - a script reads a funnel CSV (step, users, optional segment such as device or source) and reports step conversion, drop-off, the biggest leak, segment gaps versus the total, the extra conversions from matching the best segment and data problems (non-strict funnels, tiny samples); checklists cover scroll-depth fold lines, rage and dead clicks, attention on CTAs, mobile vs desktop, traffic source mix and common misreadings. Use when the user shares a heatmap or funnel screenshot or export, asks where visitors drop off, what the scroll map means, why mobile converts worse, or how to analyse Clarity/Hotjar/GA4 data for a landing page.
 license: MIT
 compatibility: Python 3.8+ standard library only. Works on exported CSV; never connects to analytics accounts.
 metadata:
@@ -43,6 +43,9 @@ Paths below are relative to this skill's folder (in Claude Code: `${CLAUDE_SKILL
    CSV columns: `step`, `users` (or sessions/count), optional `segment`. Exit 1 = data
    problems or segment gaps flagged, 2 = unreadable CSV. Fix data problems (steps out of
    order, non-strict funnel, tiny samples) before drawing conclusions.
+   With segments, the report also sizes **opportunities**: extra final conversions per
+   segment if one step converted like the best segment (benchmarks need `--min-users`
+   on the previous step). Start behaviour research on the largest one.
 3. **Read behaviour on the leaking step** with
    [references/reading-guide.md](references/reading-guide.md): scroll map (where 50% and
    25% of visitors stop, is the CTA above those lines?), click map (clicks on
@@ -62,6 +65,7 @@ Paths below are relative to this skill's folder (in Claude Code: `${CLAUDE_SKILL
 Funnel (Nov 1-28, all devices): landing 12,000 -> form submit 520 (4.3%)
 Biggest leak: "Scrolled past hero" -> "Form started": 16.7% (6,500 users lost)
 Segments: mobile form-submit rate 28.3% vs 40.0% total (-11.7 pts)
+Opportunity: mobile "Form started" at desktop's rate = +227 submissions
 
 Evidence -> interpretation -> action
 1. Mobile scroll map: 48% never reach the form (2.5 screens down); CTA only at the bottom
