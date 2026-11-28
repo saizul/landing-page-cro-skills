@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `heatmap-and-analytics-reading`: `funnel_report.py` adds `opportunities` for segmented
+  funnels: extra end-of-funnel conversions per segment if a step converted like the best
+  segment (benchmarks below `--min-users` are skipped), in text and JSON output.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

@@ -8,7 +8,11 @@ source, country...). Rows for one segment must be in step order.
 Per segment it reports step-to-step conversion, conversion from the first
 step, users lost, and the biggest leak (most users lost, and lowest step
 conversion). With several segments it compares each step's conversion with
-the overall rate and flags gaps larger than --gap points.
+the overall rate and flags gaps larger than --gap points, and sizes the
+opportunity: how many more end-of-funnel conversions each segment would get if
+one step converted as well as in the best segment (segments whose previous step
+has fewer than --min-users users are not used as the benchmark). Opportunities
+are informational and do not change the exit code.
 
 Data checks (flagged, exit 1): a step with more users than the step before
 (the funnel is not strict, or steps are out of order), steps with fewer than
@@ -126,7 +130,44 @@ def report(data: dict[str, list[tuple[str, float]]], min_users: float = 100, gap
                             "gap_points": round(diff, 1),
                         }
                     )
+        result["opportunities"] = opportunities(data, segments, min_users)
     return result
+
+
+def opportunities(data: dict[str, list[tuple[str, float]]], segments: dict, min_users: float) -> list[dict]:
+    """Extra final-step conversions per segment if one step matched the best segment's rate."""
+    best: dict[str, tuple[float, str]] = {}
+    for seg, steps in data.items():
+        rows = segments[seg]["steps"]
+        for i in range(1, len(rows)):
+            rate = rows[i]["from_previous"]
+            if rate is None or steps[i - 1][1] < min_users or rate > 1:
+                continue
+            name = rows[i]["step"]
+            if name not in best or rate > best[name][0]:
+                best[name] = (rate, seg)
+    out = []
+    for seg, r in segments.items():
+        rows = r["steps"]
+        final = rows[-1]["users"] if rows else 0
+        for st in rows[1:]:
+            rate = st["from_previous"]
+            ref = best.get(st["step"])
+            if not ref or ref[1] == seg or not rate or rate >= ref[0]:
+                continue
+            extra = final * (ref[0] / rate - 1)
+            out.append(
+                {
+                    "segment": seg,
+                    "step": st["step"],
+                    "rate": rate,
+                    "benchmark": ref[0],
+                    "benchmark_segment": ref[1],
+                    "extra_conversions": round(extra, 1),
+                }
+            )
+    out.sort(key=lambda o: -o["extra_conversions"])
+    return out
 
 
 def pct(x: float | None) -> str:
@@ -152,6 +193,14 @@ def format_text(r: dict) -> str:
             lines.append(
                 f"  {c['segment']:12} {c['step'][:28]:28} {pct(c['rate'])} vs {pct(c['overall'])} "
                 f"({c['gap_points']:+.1f} pts)"
+            )
+        lines.append("")
+    if r.get("opportunities"):
+        lines.append("Opportunities (if the step converted like the best segment):")
+        for o in r["opportunities"][:10]:
+            lines.append(
+                f"  {o['segment']:12} {o['step'][:28]:28} {pct(o['rate'])} -> {pct(o['benchmark'])} "
+                f"({o['benchmark_segment']}): +{o['extra_conversions']:,.0f} conversions"
             )
         lines.append("")
     if r["flags"]:
